@@ -1,0 +1,43 @@
+<% content_for :title, "Dashboard · BudgetMe" %>
+<header class="page-header dashboard-header">
+  <div><p class="eyebrow"><%= @month.strftime("%B %Y") %></p><h1>Good <%= Time.current.hour < 12 ? "morning" : Time.current.hour < 18 ? "afternoon" : "evening" %>, <%= Current.user.name.split.first %>.</h1><p>Here’s how your money is moving this month.</p></div>
+  <div class="header-actions"><%= link_to "− Add expense", new_transaction_path(kind: "expense"), class: "button" %><%= link_to "+ Add income", new_transaction_path(kind: "income"), class: "button primary" %></div>
+</header>
+
+<div class="month-switcher">
+  <%= link_to "‹", root_path(month: (@month - 1.month).strftime("%Y-%m")), aria: { label: "Previous month" } %>
+  <strong><%= @month.strftime("%B %Y") %></strong>
+  <%= link_to "›", root_path(month: (@month + 1.month).strftime("%Y-%m")), aria: { label: "Next month" } %>
+</div>
+
+<section class="metric-grid" aria-label="Monthly summary">
+  <article class="metric-card income"><span class="metric-icon">↗</span><div><p>Income</p><strong><%= money(@income) %></strong><small>This month</small></div></article>
+  <article class="metric-card expense"><span class="metric-icon">↘</span><div><p>Expenses</p><strong><%= money(@expenses) %></strong><small>This month</small></div></article>
+  <article class="metric-card balance"><span class="metric-icon">◇</span><div><p>Balance</p><strong><%= money(@balance) %></strong><small>Income minus expenses</small></div></article>
+</section>
+
+<div class="dashboard-grid">
+  <section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">Latest activity</p><h2>Recent transactions</h2></div><%= link_to "View all", transactions_path(month: @month.strftime("%Y-%m")), class: "text-link" %></div>
+    <% if @recent_transactions.any? %>
+      <div class="transaction-list"><%= render partial: "transactions/transaction", collection: @recent_transactions %></div>
+    <% else %>
+      <%= render "shared/empty", title: "No transactions yet", message: "Add your first income or expense to bring this dashboard to life.", action: "Add transaction", action_path: new_transaction_path %>
+    <% end %>
+  </section>
+  <section class="panel">
+    <div class="panel-heading"><div><p class="eyebrow">Spending plan</p><h2>Monthly budgets</h2></div><%= link_to "Manage", budgets_path(month: @month.strftime("%Y-%m")), class: "text-link" %></div>
+    <% if @budgets.any? %>
+      <div class="budget-list"><%= render partial: "budgets/budget", collection: @budgets, locals: { compact: true } %></div>
+    <% else %>
+      <%= render "shared/empty", icon: "◎", title: "Give every dollar a job", message: "Set category limits and track your progress through the month.", action: "Create budget", action_path: new_budget_path(month: @month.strftime("%Y-%m")) %>
+    <% end %>
+  </section>
+</div>
+
+<section class="panel spending-panel">
+  <div class="panel-heading"><div><p class="eyebrow">At a glance</p><h2>Spending by category</h2></div></div>
+  <% if @spending_by_category.any? %>
+    <div class="category-spend-grid"><% @spending_by_category.each do |(name, color), amount| %><div class="category-spend"><span class="color-dot" style="--category-color: <%= brown_category_color(color) %>"></span><span><%= name %></span><strong><%= money(amount) %></strong></div><% end %></div>
+  <% else %><p class="muted">Category spending will appear after you add an expense.</p><% end %>
+</section>

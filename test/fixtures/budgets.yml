@@ -1,0 +1,5 @@
+food_budget:
+  user: alex
+  category: food
+  amount: 400.00
+  month: <%= Date.current.beginning_of_month %>

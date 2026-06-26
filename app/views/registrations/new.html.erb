@@ -1,0 +1,14 @@
+<% content_for :title, "Create account · BudgetMe" %>
+<section class="auth-card">
+  <div class="auth-brand"><span class="brand-mark">B</span><span>BudgetMe</span></div>
+  <div class="auth-heading"><p class="eyebrow">Start fresh</p><h1>Create your account</h1><p>Your first clear view of where the money goes.</p></div>
+  <%= form_with model: @user, url: registration_path, class: "stacked-form" do |form| %>
+    <%= render "shared/errors", record: @user %>
+    <div class="field"><%= form.label :name %><%= form.text_field :name, required: true, autofocus: true, autocomplete: "name", placeholder: "Alex Morgan" %></div>
+    <div class="field"><%= form.label :email_address, "Email address" %><%= form.email_field :email_address, required: true, autocomplete: "email", placeholder: "you@example.com" %></div>
+    <div class="field"><%= form.label :password %><%= form.password_field :password, required: true, minlength: 8, autocomplete: "new-password", placeholder: "At least 8 characters" %></div>
+    <div class="field"><%= form.label :password_confirmation, "Confirm password" %><%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %></div>
+    <%= form.submit "Create account", class: "button primary full" %>
+  <% end %>
+  <p class="auth-switch">Already have an account? <%= link_to "Sign in", new_session_path %></p>
+</section>

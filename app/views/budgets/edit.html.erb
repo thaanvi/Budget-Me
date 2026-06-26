@@ -1,0 +1,1 @@
+<% content_for :title, "Edit budget · BudgetMe" %><header class="page-header compact"><div><p class="eyebrow">Adjust the plan</p><h1>Edit budget</h1></div><%= button_to "Delete", @budget, method: :delete, class: "button danger", form: { data: { turbo_confirm: "Delete this budget?" } } %></header><%= render "form", budget: @budget %>

@@ -1,0 +1,14 @@
+food:
+  user: alex
+  name: Food
+  color: "#A26745"
+
+salary:
+  user: alex
+  name: Salary
+  color: "#8B6F47"
+
+sam_food:
+  user: sam
+  name: Food
+  color: "#A26745"

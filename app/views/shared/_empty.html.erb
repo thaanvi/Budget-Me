@@ -1,0 +1,6 @@
+<div class="empty-state">
+  <span class="empty-icon"><%= local_assigns.fetch(:icon, "✦") %></span>
+  <h3><%= title %></h3>
+  <p><%= message %></p>
+  <%= link_to action, action_path, class: "button primary" if local_assigns[:action] %>
+</div>

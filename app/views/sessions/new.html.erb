@@ -1,0 +1,11 @@
+<% content_for :title, "Sign in · BudgetMe" %>
+<section class="auth-card">
+  <div class="auth-brand"><span class="brand-mark">B</span><span>BudgetMe</span></div>
+  <div class="auth-heading"><p class="eyebrow">Welcome back</p><h1>Sign in to your account</h1><p>Keep your money clear, calm, and under control.</p></div>
+  <%= form_with url: session_path, class: "stacked-form" do |form| %>
+    <div class="field"><%= form.label :email_address, "Email address" %><%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "email", placeholder: "you@example.com" %></div>
+    <div class="field"><%= form.label :password %><%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Your password" %></div>
+    <%= form.submit "Sign in", class: "button primary full" %>
+  <% end %>
+  <p class="auth-switch">New to BudgetMe? <%= link_to "Create an account", new_registration_path %></p>
+</section>

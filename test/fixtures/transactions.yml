@@ -1,0 +1,15 @@
+groceries:
+  user: alex
+  category: food
+  description: Groceries
+  amount: 75.50
+  kind: expense
+  occurred_on: <%= Date.current.beginning_of_month + 2.days %>
+
+paycheck:
+  user: alex
+  category: salary
+  description: Paycheck
+  amount: 2500.00
+  kind: income
+  occurred_on: <%= Date.current.beginning_of_month + 1.day %>

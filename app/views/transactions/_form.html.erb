@@ -1,0 +1,9 @@
+<%= form_with model: transaction, class: "stacked-form form-card" do |form| %>
+  <%= render "shared/errors", record: transaction %>
+  <div class="segmented-field"><%= form.radio_button :kind, "expense" %><%= form.label :kind_expense, "Expense" %><%= form.radio_button :kind, "income" %><%= form.label :kind_income, "Income" %></div>
+  <div class="field"><%= form.label :description %><%= form.text_field :description, required: true, autofocus: true, placeholder: "e.g. Weekly groceries" %></div>
+  <div class="form-grid"><div class="field"><%= form.label :amount %><div class="money-input"><span>$</span><%= form.number_field :amount, required: true, min: 0.01, step: 0.01, placeholder: "0.00" %></div></div><div class="field"><%= form.label :occurred_on, "Date" %><%= form.date_field :occurred_on, required: true %></div></div>
+  <div class="field"><%= form.label :category_id, "Category" %><%= form.collection_select :category_id, @categories, :id, :name, { prompt: "Choose a category" }, required: true %><small class="field-hint">Need another? <%= link_to "Create a category", new_category_path %>.</small></div>
+  <div class="field"><%= form.label :notes, "Notes (optional)" %><%= form.text_area :notes, rows: 3, placeholder: "Anything worth remembering" %></div>
+  <div class="form-actions"><%= link_to "Cancel", transactions_path, class: "button" %><%= form.submit class: "button primary" %></div>
+<% end %>

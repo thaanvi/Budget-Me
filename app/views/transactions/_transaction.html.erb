@@ -1,0 +1,6 @@
+<article class="transaction-row">
+  <span class="category-symbol" style="--category-color: <%= transaction.category.display_color %>"><%= transaction.category.name.first.upcase %></span>
+  <div class="transaction-copy"><strong><%= transaction.description %></strong><small><%= transaction.category.name %> · <%= transaction.occurred_on.strftime("%b %-d") %></small></div>
+  <strong class="transaction-amount <%= transaction.kind %>"><%= transaction.kind == "income" ? "+" : "−" %><%= money(transaction.amount) %></strong>
+  <%= link_to "Edit", edit_transaction_path(transaction), class: "row-action" %>
+</article>

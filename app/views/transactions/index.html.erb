@@ -1,0 +1,6 @@
+<% content_for :title, "Transactions · BudgetMe" %>
+<header class="page-header"><div><p class="eyebrow">Money in, money out</p><h1>Transactions</h1><p>Every movement, in one tidy place.</p></div><%= link_to "+ Add transaction", new_transaction_path, class: "button primary" %></header>
+<div class="month-switcher left"><%= link_to "‹", transactions_path(month: (@month - 1.month).strftime("%Y-%m")) %><strong><%= @month.strftime("%B %Y") %></strong><%= link_to "›", transactions_path(month: (@month + 1.month).strftime("%Y-%m")) %></div>
+<section class="panel">
+  <% if @transactions.any? %><div class="transaction-list"><%= render @transactions %></div><% else %><%= render "shared/empty", title: "Nothing here yet", message: "Add a transaction for #{@month.strftime('%B')} to start tracking.", action: "Add transaction", action_path: new_transaction_path %><% end %>
+</section>

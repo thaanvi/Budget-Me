@@ -1,0 +1,1 @@
+<% content_for :title, "Edit category · BudgetMe" %><header class="page-header compact"><div><p class="eyebrow">Fine tune</p><h1>Edit category</h1></div><%= button_to "Delete", @category, method: :delete, class: "button danger", form: { data: { turbo_confirm: "Delete this category? Categories in use cannot be deleted." } } %></header><%= render "form", category: @category %>
