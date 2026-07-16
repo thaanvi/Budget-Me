@@ -3,6 +3,7 @@ class Transaction < ApplicationRecord
 
   belongs_to :user
   belongs_to :category
+  has_many :assistant_actions, foreign_key: :transaction_id, inverse_of: :recorded_transaction, dependent: :destroy
 
   scope :newest_first, -> { order(occurred_on: :desc, created_at: :desc) }
   scope :in_month, ->(date) { where(occurred_on: date.beginning_of_month..date.end_of_month) }

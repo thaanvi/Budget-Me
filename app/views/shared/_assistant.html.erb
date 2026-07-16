@@ -1,0 +1,24 @@
+<div class="assistant" data-controller="assistant" data-assistant-message-url-value="<%= assistant_path %>" data-assistant-transaction-url-value="<%= assistant_transactions_path %>">
+  <button type="button" class="assistant-toggle" data-action="assistant#toggle" data-assistant-target="toggle" aria-expanded="false" aria-controls="budget-assistant" title="Open budget assistant">
+    <span aria-hidden="true">✦</span><span class="assistant-toggle-label">Ask BudgetMe</span>
+  </button>
+  <section id="budget-assistant" class="assistant-panel" data-assistant-target="panel" hidden aria-label="Budget assistant">
+    <header class="assistant-header">
+      <div><strong>BudgetMe Assistant</strong><small>Answers from your account data</small></div>
+      <button type="button" class="assistant-close" data-action="assistant#toggle" aria-label="Close assistant">×</button>
+    </header>
+    <div class="assistant-messages" data-assistant-target="messages" aria-live="polite">
+      <div class="assistant-message bot">Hi <%= Current.user.name.split.first %>. What would you like to know about your money?</div>
+    </div>
+    <div class="assistant-prompts" data-assistant-target="prompts">
+      <button type="button" data-action="assistant#prompt">Summarize this month</button>
+      <button type="button" data-action="assistant#prompt">Check my budgets</button>
+      <button type="button" data-action="assistant#prompt">Compare with last month</button>
+    </div>
+    <form class="assistant-form" data-action="submit->assistant#send">
+      <label class="sr-only" for="assistant-message">Message</label>
+      <input id="assistant-message" data-assistant-target="input" maxlength="300" autocomplete="off" placeholder="Ask about your spending…" required>
+      <button type="submit" data-assistant-target="send" title="Send message" aria-label="Send message">↑</button>
+    </form>
+  </section>
+</div>

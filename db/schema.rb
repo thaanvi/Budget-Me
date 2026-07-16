@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_21_000004) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_16_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "assistant_actions", force: :cascade do |t|
+    t.string "action_type", null: false
+    t.datetime "created_at", null: false
+    t.text "source_message", null: false
+    t.bigint "transaction_id", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["transaction_id"], name: "index_assistant_actions_on_transaction_id"
+    t.index ["user_id"], name: "index_assistant_actions_on_user_id"
+  end
 
   create_table "budgets", force: :cascade do |t|
     t.decimal "amount", precision: 12, scale: 2, null: false
@@ -28,7 +39,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_21_000004) do
   end
 
   create_table "categories", force: :cascade do |t|
-    t.string "color", default: "#6f4e37", null: false
+    t.string "color", default: "#6c5ce7", null: false
     t.datetime "created_at", null: false
     t.string "name", null: false
     t.datetime "updated_at", null: false
@@ -63,6 +74,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_21_000004) do
     t.index "lower((email_address)::text)", name: "index_users_on_lower_email_address", unique: true
   end
 
+  add_foreign_key "assistant_actions", "transactions"
+  add_foreign_key "assistant_actions", "users"
   add_foreign_key "budgets", "categories"
   add_foreign_key "budgets", "users"
   add_foreign_key "categories", "users"

@@ -2,6 +2,7 @@ class User < ApplicationRecord
   has_secure_password
 
   has_many :categories, dependent: :destroy
+  has_many :assistant_actions, dependent: :destroy
   has_many :transactions, dependent: :destroy
   has_many :budgets, dependent: :destroy
 
